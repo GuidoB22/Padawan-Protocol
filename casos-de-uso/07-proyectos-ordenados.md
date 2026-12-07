@@ -1,0 +1,98 @@
+# 🧭 Caso 07 — Proyectos ordenados: un agente por proyecto, sin mezclar
+
+**Requiere: Nivel 02, Nivel 03 y el [caso 05](05-tu-propio-skill.md).** Tiempo estimado: 40 a 60 minutos.
+
+> [!WARNING]
+> **Este caso está en prueba.** Sale de la forma en que una persona de este proyecto sigue 4 o 5 proyectos a la vez, pero los skills todavía no los usó nadie nuevo de punta a punta. Si algo no coincide con lo que ves en pantalla, confiá en la pantalla y avisanos en [COMO-PEDIR-AYUDA.md](../COMO-PEDIR-AYUDA.md).
+
+## El problema
+
+Si llevás varios proyectos con el mismo agente y la misma conversación, tarde o temprano los mezcla: te propone algo del proyecto A cuando estás en el B, o se olvida de lo que decidiste ayer. Y una conversación muy larga se vuelve lenta y confusa.
+
+La solución es la de una oficina ordenada: **un cajón por proyecto**, cada uno con su hoja de "dónde quedamos", y al final del día cerrás el cajón. Al otro día abrís solo el que vas a usar.
+
+## Antes de empezar: una carpeta `Proyectos/`
+
+Tus proyectos **no van adentro de la carpeta de esta guía**. Creá una carpeta aparte, por ejemplo `Proyectos/` en tus Documentos. Esa es tu **raíz**: adentro van las categorías y, adentro de cada una, los proyectos.
+
+```
+Proyectos/             tus reglas de siempre (un CLAUDE.md)
+└─ Trabajo/            una categoría
+   └─ reportes-ventas/ un proyecto
+```
+
+**Cada carpeta hereda las reglas de la de arriba.** En Claude Code esto viene gratis: cuando abrís el agente en la carpeta de un proyecto, lee el `CLAUDE.md` de esa carpeta y también el de cada carpeta de arriba. Con otro agente, preguntale cuál es el equivalente.
+
+Cada proyecto tiene 4 archivos:
+
+| Archivo | Para qué |
+|---|---|
+| `CLAUDE.md` | Objetivo, tu rol, un ejemplo de lo que querés recibir, qué accesos necesita y sus reglas. Corto |
+| `estado.md` | Dónde quedamos y cuál es el próximo paso. Se reescribe al cerrar cada día |
+| `decisiones.md` | Lo que decidiste, con fecha. Solo se agrega, nunca se borra |
+| `biblia.md` | Lo aprendido: ✅ funcionó, ❌ no funcionó, 🚫 no me sirve. El agente no te vuelve a proponer lo marcado ❌ o 🚫 |
+
+**¿Y la `memoria.md` del Nivel 02?** En un proyecto ordenado, estos 3 archivos (`estado.md`, `decisiones.md`, `biblia.md`) hacen ese trabajo, separado en partes. Es la misma idea, pero ordenada.
+
+## Los 4 skills
+
+Están en [`.claude/skills/`](../.claude/skills/) de esta guía.
+
+| Skill | Cuándo |
+|---|---|
+| `/alta-proyecto` | Arrancás algo nuevo. Te hace unas preguntas y arma la carpeta con los 4 archivos |
+| `/cerrarsesion` | Terminás el día. Guarda dónde quedaron y te dice cómo retomar |
+| `retomar <proyecto>` | Volvés. `<proyecto>` es el nombre de la carpeta. Lee solo ese proyecto y te propone el próximo paso |
+| `/historial` | Querés un resumen, una línea de tiempo, un documento para otra persona o un tablero de todos tus proyectos |
+
+## El ritual diario
+
+1. Abrí el agente **en la carpeta del proyecto** (no en `Proyectos/`).
+2. Escribí `retomar <proyecto>`.
+3. Trabajá.
+4. Al terminar: `/cerrarsesion`.
+5. **Cerrá la conversación.** Esto es lo importante: la próxima vez arrancás limpio, sin el ruido de hoy, y nada se pierde porque quedó en `estado.md`.
+
+## Reglas que traen los proyectos
+
+- **Respuestas cortas**, y lo que no sea 100 % seguro, marcado con ⚠️.
+- **Siempre un ejemplo de lo que querés recibir.** Es lo que más mejora el resultado. Mirá la diferencia:
+
+| ❌ Sin ejemplo | ✅ Con ejemplo |
+|---|---|
+| "Resumime los mails de la semana." | "Resumime los mails de la semana **así**: `🔴 Cliente X — pide cotización — responder antes del jueves`. Una línea por mail, urgentes primero, máximo 15 líneas." |
+| Cada semana sale con un formato distinto y largo. | Sale igual todas las semanas: lo podés comparar y mejorar. |
+
+- **Nunca manda nada a personas.** Ni mails ni mensajes: te deja un borrador y vos decidís.
+- **Mover en vez de borrar.** Lo procesado se propone mover a carpetas como `Trabajados/`, `Filtrado-IA/` o `Para-revisar/`, en el correo o en tus archivos, y se mueve solo con tu sí. Nada se borra.
+- **Accesos que no sabés configurar.** Si una tarea necesita conectar algo (por ejemplo, tu correo), el agente frena y te guía paso a paso. Las contraseñas y claves las ponés vos (ver [caso 03](03-mcp-con-api-key.md) y [caso 04](04-conectar-con-el-trabajo.md)).
+- **Cada agente con su proyecto.** Lo que excede al proyecto (otra categoría, una decisión cara o que no se puede deshacer) te lo consulta a vos.
+
+## Acción — tu primer proyecto ordenado
+
+Los skills tienen que quedar en `~/.claude/skills/` (`~` es tu carpeta de usuario, por ejemplo `C:\Users\tu-nombre` en Windows) para que funcionen en cualquier carpeta. Eso cambia algo fuera de esta guía, así que el agente te pide permiso antes.
+
+> [!TIP]
+> 🧭 **Decile esto a tu agente:**
+>
+> ```
+> Quiero copiar los skills alta-proyecto, cerrarsesion, retomar e
+> historial de la carpeta .claude/skills de esta guía a mi
+> ~/.claude/skills. Antes de copiar, decime qué cambia en mi
+> computadora y cómo se deshace, y esperá mi sí. Si ya existe un
+> skill con el mismo nombre, no lo pises: avisame.
+> ```
+
+Después:
+
+1. Abrí el agente en tu carpeta `Proyectos/` y escribí `/alta-proyecto`. Respondé las preguntas.
+2. Cerrá esa conversación y abrí el agente **en la carpeta que te mostró al final** (la del proyecto nuevo).
+3. Trabajá un rato, corré `/cerrarsesion` y cerrá la conversación.
+4. Abrí otra en **esa misma carpeta** y escribí `retomar <proyecto>`.
+
+## Checkpoint
+
+- [ ] Tengo una carpeta `Proyectos/` fuera de esta guía, con un proyecto adentro que tiene `CLAUDE.md`, `estado.md`, `decisiones.md` y `biblia.md`.
+- [ ] El `CLAUDE.md` tiene un ejemplo de lo que quiero recibir.
+- [ ] Corrí `/cerrarsesion`, cerré la conversación y `retomar` me dijo bien dónde había quedado.
+- [ ] Corrí `/historial` y entendí lo que me mostró.
