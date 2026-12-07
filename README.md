@@ -54,6 +54,7 @@ Eso alcanza — el resto lo va guiando el agente solo, un paso por vez. Todo lo 
 | Varios agentes con roles | Uno analiza, otro desarrolla, otro prueba | Todavía no tiene guía acá |
 | [gentle-ai](https://github.com/Gentleman-Programming/gentle-ai) | Un instalador que le arma a tu agente memoria, flujos y skills ya listos | Opcional y externo: no hace falta para esta guía |
 | Tu forma de trabajo, portable | Llevarte tu persona, tus skills y tus plantillas a otra compu o a otro trabajo, sin datos sensibles | [Caso 06](casos-de-uso/06-llevar-tu-forma-de-trabajo.md) (🧪 en prueba) |
+| Varios proyectos, sin mezclar | Una carpeta por proyecto, cerrar el día y retomar donde quedaste, sin que el agente confunda un proyecto con otro | [Caso 07](casos-de-uso/07-proyectos-ordenados.md) (🧪 en prueba) |
 
 **Tres situaciones donde se nota:**
 
