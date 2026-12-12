@@ -15,9 +15,9 @@ Uso: `/historial [<proyecto>] [resumen | linea-de-tiempo | documento | tablero]`
 ## 1. Fuentes
 
 - **Un proyecto**: su `estado.md`, `decisiones.md` y `biblia.md`. Nada de otros proyectos.
-- **Tablero**: busca los `estado.md` debajo de la carpeta actual, hasta 4 niveles, salteando `.git` y `node_modules`. De cada proyecto lee solo `estado.md`.
+- **Tablero**: busca los `estado.md` debajo de la carpeta actual, hasta 4 carpetas de profundidad, salteando `.git` y `node_modules`. De cada proyecto lee solo `estado.md`.
 
-Cada afirmacion sale de una fuente. Lo deducido, o lo que tiene mas de 30 dias sin chequear, va con ⚠️ y el motivo.
+La fecha de cada proyecto sale de la linea `Última sesión:` de su `estado.md` (si no esta: `sin fecha ⚠️`). "Esperando a la persona" = lo que dice Bloqueos. Cada afirmacion sale de una fuente. Lo deducido, o lo que tiene mas de 30 dias sin chequear, va con ⚠️ y el motivo.
 
 ## 2. Formatos
 
@@ -30,7 +30,7 @@ Cada afirmacion sale de una fuente. Lo deducido, o lo que tiene mas de 30 dias s
 
 ## 3. Entregar
 
-- Escribilo en un .md: `<proyecto>/historial/<AAAA-MM-DD>-<formato>.md` (tablero: `tablero-<AAAA-MM-DD>.md` en la carpeta actual).
+- Escribilo en un .md dentro de la carpeta `historial/` del proyecto (creala si no existe): `historial/<AAAA-MM-DD>-<formato>.md`. El tablero va en la carpeta actual: `tablero-<AAAA-MM-DD>.md`.
 - En el chat: un resumen de 3 puntos y el link al archivo.
 
 ## Reglas

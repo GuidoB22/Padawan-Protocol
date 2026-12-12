@@ -21,6 +21,8 @@ Proyectos/             tus reglas de siempre (un CLAUDE.md)
    └─ reportes-ventas/ un proyecto
 ```
 
+`/alta-proyecto` te ofrece crear el `CLAUDE.md` de `Proyectos/` y el de la categoría si faltan.
+
 **Cada carpeta hereda las reglas de la de arriba.** En Claude Code esto viene gratis: cuando abrís el agente en la carpeta de un proyecto, lee el `CLAUDE.md` de esa carpeta y también el de cada carpeta de arriba. Con otro agente, preguntale cuál es el equivalente.
 
 Cada proyecto tiene 4 archivos:
@@ -28,7 +30,7 @@ Cada proyecto tiene 4 archivos:
 | Archivo | Para qué |
 |---|---|
 | `CLAUDE.md` | Objetivo, tu rol, un ejemplo de lo que querés recibir, qué accesos necesita y sus reglas. Corto |
-| `estado.md` | Dónde quedamos y cuál es el próximo paso. Se reescribe al cerrar cada día |
+| `estado.md` | La fecha de la última sesión, dónde quedamos y cuál es el próximo paso. Se reescribe al cerrar cada día |
 | `decisiones.md` | Lo que decidiste, con fecha. Solo se agrega, nunca se borra |
 | `biblia.md` | Lo aprendido: ✅ funcionó, ❌ no funcionó, 🚫 no me sirve. El agente no te vuelve a proponer lo marcado ❌ o 🚫 |
 
@@ -63,7 +65,9 @@ Están en [`.claude/skills/`](../.claude/skills/) de esta guía.
 | "Resumime los mails de la semana." | "Resumime los mails de la semana **así**: `🔴 Cliente X — pide cotización — responder antes del jueves`. Una línea por mail, urgentes primero, máximo 15 líneas." |
 | Cada semana sale con un formato distinto y largo. | Sale igual todas las semanas: lo podés comparar y mejorar. |
 
-- **Nunca manda nada a personas.** Ni mails ni mensajes: te deja un borrador y vos decidís.
+Un ejemplo fija el formato. Si querés que el agente generalice (que no copie tu ejemplo al pie de la letra), dale de 3 a 5 distintos.
+
+- **Nunca manda nada a personas.** Ni mails ni mensajes: te deja un borrador y vos decidís. Ojo: el `CLAUDE.md` es una guía que el agente puede pasar por alto. Para que sea seguro de verdad, `/alta-proyecto` te propone además un **permiso que bloquea las herramientas de envío** (por ejemplo, enviar y responder mails). Ese permiso el agente no lo puede saltear, pero solo vale en Claude Code, cuando lo abrís en la carpeta del proyecto, y solo para las herramientas que figuran en la lista.
 - **Mover en vez de borrar.** Lo procesado se propone mover a carpetas como `Trabajados/`, `Filtrado-IA/` o `Para-revisar/`, en el correo o en tus archivos, y se mueve solo con tu sí. Nada se borra.
 - **Accesos que no sabés configurar.** Si una tarea necesita conectar algo (por ejemplo, tu correo), el agente frena y te guía paso a paso. Las contraseñas y claves las ponés vos (ver [caso 03](03-mcp-con-api-key.md) y [caso 04](04-conectar-con-el-trabajo.md)).
 - **Cada agente con su proyecto.** Lo que excede al proyecto (otra categoría, una decisión cara o que no se puede deshacer) te lo consulta a vos.
