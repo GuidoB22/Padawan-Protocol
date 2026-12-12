@@ -14,21 +14,23 @@ Objetivo: que un agente NUEVO, abierto en la misma carpeta, retome sin esta conv
 
 ## 1. Encontrar el proyecto
 
-Subi desde la carpeta actual hasta la primera que tenga `estado.md`. Si no hay ninguna, o la carpeta tiene varios proyectos, pregunta cual es (una sola pregunta) y frena.
+Subi desde la carpeta actual hasta la primera que tenga `estado.md`. Si no hay ninguna (por ejemplo, estas en `Proyectos/`), lista las subcarpetas que tienen `estado.md`, sin leerlas, y pregunta cual es (una sola pregunta). Con su respuesta, guarda en esa carpeta (no cierres antes: se perderia lo de hoy) y al final recordale que la proxima vez abra el agente ahi.
 
 ## 2. Guardar
 
 Solo lo que paso en ESTA conversacion. No inventes. Lo que no verificaste va con ⚠️ y el motivo.
 
-- **`estado.md`**: reescribilo entero, con la fecha de hoy:
+- **`estado.md`**: reescribilo entero:
   ```
+  Última sesión: AAAA-MM-DD   (hoy)
   ## Hecho hoy
   ## Próximo paso      (UNA accion concreta)
   ## Bloqueos          (o "ninguno")
-  ## Archivos tocados
+  ## Archivos tocados  (los archivos de trabajo creados o cambiados hoy, no estos 3; o "ninguno")
   ```
-- **`decisiones.md`**: solo agregar. Un `D-NNN (<fecha>) <titulo>` por cada decision que tomo la persona. Nunca edites las viejas. Si no hubo decisiones, no lo toques.
-- **`biblia.md`**: solo agregar en `## Aprendizajes`: `✅` lo que funciono, `❌` lo que no (y por que), `🚫` lo que no le sirve. Si no hubo aprendizajes, no lo toques.
+  Antes de reescribir, lee los Bloqueos viejos: **los que siguen abiertos (por ejemplo, un acceso pendiente) se conservan**.
+- **`decisiones.md`**: solo agregar. Un `## D-NNN (AAAA-MM-DD) <titulo>` por cada decision que tomo la persona, con NNN = el numero siguiente al ultimo. Nunca edites las viejas, aunque tengan otro formato (por ejemplo, sin `##`). Si no hubo decisiones, no lo toques.
+- **`biblia.md`**: solo agregar en `## Aprendizajes`: `✅` lo que funciono, `❌` lo que no (y por que), `🚫` lo que no le sirve. Lo que todavia no se probo no va a la biblia: va a Próximo paso o a Bloqueos, con ⚠️. Si un aprendizaje viejo ya se confirmo, agrega una linea nueva (`✅ confirmado: ...`) en vez de editar la vieja. Si no hubo aprendizajes, no lo toques.
 - Si dudas de que algo se haya decidido, ponelo en Bloqueos con ⚠️, no en decisiones.
 
 ## 3. Cerrar
