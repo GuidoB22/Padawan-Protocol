@@ -134,6 +134,7 @@ function render(foco) {
   html += '<div class="actions">';
   if (p.cta) html += `<button class="cta">${p.cta}</button>`;
   if (!p.cta && i < pantallas.length - 1) html += `<button class="cta" data-go="1">Siguiente</button>`;
+  if (p.prompt && i < pantallas.length - 1) html += `<button class="ghost" data-go="1">Siguiente</button>`;
   if (i > 0) html += `<button class="ghost" data-go="-1">Atrás</button>`;
   screen.innerHTML = html + '</div>';
   screen.style.animation = 'none'; void screen.offsetWidth; screen.style.animation = '';
