@@ -1,6 +1,6 @@
 ---
 name: onboarding
-description: "Punto de entrada de Padawan Protocol: chequea si hay una version nueva del repo, revisa que ya esta armado en esta carpeta, pide lo que falte, y continua desde el nivel correcto. Usalo para arrancar o retomar la guia."
+description: "Punto de entrada de Padawan Protocol: chequea si hay una version nueva del repo, revisa que ya esta armado en esta carpeta, pide lo que falte, y continua desde el paso correcto (pasos de 2 a 5 minutos). Usalo para arrancar o retomar la guia, o cuando la persona diga 'seguir onboarding' o 'pausa onboarding'."
 license: MIT
 metadata:
   author: padawan-protocol
@@ -50,7 +50,9 @@ Con esto armado, decile a la persona en 1-2 frases dónde está parada, y si fal
 
 ## 3. Continuar
 
-Antes de seguir, escribí `onboarding/estado.js` con el estado que mostró el chequeo y abrile la guía visual `onboarding/onboarding.html` (🧪 en prueba), una sola vez por sesión, como dice `onboarding/LEEME.md`. Si no se puede, seguí por el chat: nunca bloquea.
+Trabajá **de a un paso** (tabla en `onboarding/LEEME.md`): retomá en el paso que dice `memoria.md` (antes del Nivel 02, `onboarding/estado.js`), y al terminar cada uno guardá, proponé el siguiente y preguntá "¿seguimos o lo dejamos acá?" (Regla #8). Si la persona dice "pausa onboarding", guardá y decile que vuelve con `/onboarding`.
+
+Antes de seguir, escribí `onboarding/estado.js` con el paso que dice `memoria.md` (o el `estado.js` anterior si todavía no hay `memoria.md`; el chequeo solo lo confirma) y abrile la guía visual `onboarding/onboarding.html` (🧪 en prueba), una sola vez por sesión, como dice `onboarding/LEEME.md`. Si no se puede, seguí por el chat: nunca bloquea.
 
 Seguí desde el nivel que corresponde según el estado de arriba, respetando el orden fijo de `INSTRUCCIONES-AGENTE.md`. Si no hay nada de la tabla de arriba, es sesión 100% nueva: mostrá `FASES.md` y arrancá por `niveles/00-contexto.md`, como dice "Cómo arrancar" en `INSTRUCCIONES-AGENTE.md`.
 
