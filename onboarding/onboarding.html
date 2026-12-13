@@ -6,7 +6,7 @@
 <title>Padawan Protocol — Onboarding</title>
 <!--
   Guía visual del onboarding (🧪 en prueba). No usa internet ni ejecuta nada:
-  la pantalla del nivel en curso trae un pedido para copiar en el chat del agente.
+  la pantalla del paso en curso trae un pedido para copiar en el chat del agente.
   El estado vive en onboarding/estado.js (local, fuera de git). Ver onboarding/LEEME.md.
 -->
 <script src="estado.js"></script>
@@ -61,34 +61,45 @@
   <nav class="dots" aria-label="Pantallas"></nav>
 </header>
 <main><section class="screen" id="screen" tabindex="-1"></section></main>
-<footer>🧪 En prueba · ← → para moverte · Esta página no hace nada sola: lo hace tu agente. Si se ve vieja, recargala (F5 o Cmd+R).</footer>
+<footer>🧪 En prueba · ← → para moverte · ¿Te tenés que ir? Decile a tu agente "pausa onboarding". Para volver: <b>/onboarding</b> o "seguir onboarding". Si la página se ve vieja, recargala (F5 o Cmd+R).</footer>
 <div class="toast" role="status" aria-live="polite"></div>
 
 <script>
-const NIVELES = [
-  ['00', 'contexto', 'Que te conozca.', 'Tu agente te hace 3 preguntas y guarda quién sos.', '2 min', 'Existe quien-soy.md y tu agente te resume tus respuestas en una frase.'],
-  ['01', 'fundamentos', 'Que todo funcione.', 'Confirman juntos que la herramienta anda y anotás tu carpeta.', '3 min', 'Tu agente crea un archivo, te dice la ruta de la carpeta y tu sistema operativo.'],
-  ['02', 'memoria-persistente', 'Que no se olvide.', 'Tu agente guarda lo importante en memoria.md y la próxima vez arranca desde ahí.', '3 min', 'En una sesión nueva, le preguntás "¿qué hicimos la última vez?" y responde sin que se lo repitas.'],
-  ['03', 'segundo-cerebro', 'Ordená lo que sabés.', 'Tus primeras notas conectadas y, si querés, Obsidian para verlas lindas.', '10-15 min, más si instalás Obsidian', 'Le preguntás algo sobre tu tema y responde con lo que escribiste en tus notas, diciéndote de cuál lo sacó.'],
-  ['04', 'vocabulario-y-patrones', 'Una cosa a la vez.', 'Definís cómo organizar tu trabajo y cuándo tu agente tiene que frenar.', '5 min', 'Tu agente frena en el freno de mano y te avisa si querés arrancar dos tareas a la vez.'],
-  ['05', 'persona-propia', 'Tu forma de trabajar.', 'Escribís con tu agente tu propio archivo de instrucciones.', '10 min', 'En una sesión nueva tu agente te frena igual, con tu tono, sin que se lo recuerdes.'],
-  ['06', 'avanzado-opcional', 'Para más adelante.', 'Lectura opcional para cuando lo de antes te quede chico.', '5 min', 'Es opcional: no tiene checkpoint.'],
+// Pasos de 2-5 min: [id, nivel, archivo, sección ('' = el nivel entero), título, qué lográs, minutos, cómo sabés que terminaste, opcional]
+const PASOS = [
+  ['00', '00', 'contexto', '', 'Que te conozca.', 'Tu agente te hace 3 preguntas y guarda quién sos.', '2 min', 'Existe quien-soy.md y tu agente te resume tus respuestas en una frase.'],
+  ['01', '01', 'fundamentos', '', 'Que todo funcione.', 'Confirman juntos que la herramienta anda y anotás tu carpeta.', '3 min', 'Tu agente crea un archivo, te dice la ruta de la carpeta y tu sistema operativo.'],
+  ['02', '02', 'memoria-persistente', '', 'Que no se olvide.', 'Tu agente guarda lo importante en memoria.md y la próxima vez arranca desde ahí.', '3 min', 'En una sesión nueva, le preguntás "¿qué hicimos la última vez?" y responde sin que se lo repitas.'],
+  ['03a', '03', 'segundo-cerebro', 'Memoria vs. base de conocimiento, La convención mínima, Acción y Checkpoint', 'Tus primeras notas.', 'Dos notas sobre un tema tuyo, conectadas entre sí.', '~5 min', 'Hay dos notas en segundo-cerebro/, la segunda con un link a la primera, y tu agente responde con lo que escribiste.'],
+  ['03b', '03', 'segundo-cerebro', 'Instalando Obsidian, punto 1', 'Obsidian, listo para usar.', 'Tu agente lo instala con sus plugins. Antes te muestra el comando y cómo deshacerlo.', '~5 min', 'Obsidian está instalado, con los plugins Dataview y Git en .obsidian/plugins/.', true],
+  ['03c', '03', 'segundo-cerebro', 'Instalando Obsidian, puntos 2 y 3', 'Abrilo en tu carpeta.', 'Tu agente lo abre ya parado en tu carpeta; vos solo confirmás que confiás en los plugins.', '~3 min', 'Obsidian está abierto en tu carpeta, con tus notas a la vista.', true],
+  ['03d', '03', 'segundo-cerebro', 'Conectar tu agente al vault por MCP, puntos 1 y 2', 'Que tu agente lea tu vault.', 'Lo conectás a Obsidian para que busque y escriba en tus notas.', '~5 min', 'Tu agente escribe y lee por MCP la nota de prueba conexion-mcp-ok.md y te confirma que coincide.', true],
+  ['03e', '03', 'segundo-cerebro', 'Conectar tu agente al vault por MCP, punto 3', 'Etiquetas en orden.', 'Acuerdan pocas etiquetas y las usan siempre igual.', '~3 min', 'Tus notas usan pocas etiquetas, siempre las mismas, y tu agente las consulta antes de escribir.', true],
+  ['04a', '04', 'vocabulario-y-patrones', 'Rama, WIP = 1, Freno de mano y Acción', 'Una cosa a la vez.', 'Tu rama de trabajo, una sola tarea en curso y cuándo tu agente frena.', '~3 min', 'Tu agente te dice en qué archivo anotó tu rama, la tarea en curso y el freno de mano.'],
+  ['04b', '04', 'vocabulario-y-patrones', 'Día de análisis y Checkpoint', 'Probá que frene.', 'Ves el día de análisis y probás que tu agente frena cuando tiene que frenar.', '~2 min', 'Tu agente frena en el freno de mano y te avisa si querés arrancar dos tareas a la vez.'],
+  ['05a', '05', 'persona-propia', 'Qué es un archivo de persona y La parte importante', 'Que te frene, no que te obedezca.', 'Entendés qué es tu archivo de persona y para qué sirve.', '~3 min', 'Le contás a tu agente, con tus palabras, para qué sirve.'],
+  ['05b', '05', 'persona-propia', 'Qué partes tiene un archivo de persona, Ejemplo real y Acción', 'Tu forma de trabajar.', 'Escribís con tu agente tus reglas, tu tono y tu idioma.', '~5 min', 'Existe tu archivo de persona con tu texto.'],
+  ['05c', '05', 'persona-propia', 'Checkpoint', 'Probá que te frene.', 'En una sesión nueva, le pedís algo que rompa una de tus reglas.', '~2 min', 'Tu agente te frena con tu tono, sin que se lo recuerdes.'],
+  ['06', '06', 'avanzado-opcional', '', 'Para más adelante.', 'Lectura opcional para cuando lo de antes te quede chico.', '5 min', 'Es opcional: no tiene checkpoint.', true],
 ];
 
 // Estado: lo escribe el agente en estado.js. Si falta o está roto, la página igual funciona.
+// Acepta el formato viejo por niveles ("nivel_actual", "hechos": ["03"]) y lo pasa a pasos.
 function leerEstado() {
   const e = (typeof window.PADAWAN_ESTADO === 'object' && window.PADAWAN_ESTADO) || {};
-  const ids = NIVELES.map(n => n[0]);
-  const hechos = Array.isArray(e.hechos) ? e.hechos.map(String).filter(h => ids.includes(h)) : [];
-  let actual = ids.includes(String(e.nivel_actual)) ? String(e.nivel_actual) : (ids.find(id => !hechos.includes(id)) || '');
+  const ids = PASOS.map(p => p[0]);
+  const aPasos = (v, soloObligatorios) => ids.includes(v) ? [v] : PASOS.filter(p => p[1] === v && !(soloObligatorios && p[8])).map(p => p[0]);
+  const hechos = Array.isArray(e.hechos) ? [...new Set(e.hechos.map(String).flatMap(v => aPasos(v, true)))] : [];
+  const pedido = String(e.paso_actual != null ? e.paso_actual : (e.nivel_actual != null ? e.nivel_actual : ''));
+  const actual = pedido === 'fin' ? '' : (aPasos(pedido).find(id => !hechos.includes(id)) || ids.find(id => !hechos.includes(id)) || '');
   const nombre = typeof e.nombre === 'string' ? e.nombre.replace(/[<>]/g, '').trim().slice(0, 40) : '';
   return { nombre, hechos, actual, terminado: !actual };
 }
 const estado = leerEstado();
 
-const pedido = n => `Seguimos con el Nivel ${n[0]} (niveles/${n[0]}-${n[1]}.md).
-Guiame paso a paso, de a uno. Si algo pide permiso,
-explicámelo en una frase antes.`;
+const pedido = p => `Seguimos con el paso ${p[0]} del onboarding: niveles/${p[1]}-${p[2]}.md${p[3] ? `, sección "${p[3]}"` : ''}.
+Guiame de a uno. Si algo pide permiso, explicámelo en una frase antes.
+Al terminar el paso, guardá dónde quedé.`;
 
 const PERMISOS = [
   ['ok', 'Escribir tus notas', 'quien-soy.md, hola.md, memoria.md y tus notas .md en segundo-cerebro/', ''],
@@ -101,23 +112,29 @@ const PERMISOS = [
 ];
 
 const pantallas = [
-  { eyebrow: 'Bienvenida', h1: estado.nombre ? `Hola, ${estado.nombre}.` : 'Hola.', lead: 'En unos 40-50 minutos, repartidos como quieras, tu agente va a conocerte, recordar lo que hacen juntos y ordenar lo que sabés.', cta: 'Empezar' },
+  { eyebrow: 'Bienvenida', h1: estado.nombre ? `Hola, ${estado.nombre}.` : 'Hola.', lead: 'De a pasos de 2 a 5 minutos, cuando tengas un rato, tu agente va a conocerte, recordar lo que hacen juntos y ordenar lo que sabés. Podés pausar después de cada paso.', cta: 'Empezar' },
   { eyebrow: 'Antes de arrancar', h1: 'Lo que ya aprobaste.', lead: 'Lo de la marca ✓ ya lo anunció tu agente y le diste un solo ok. Lo demás te lo pide en su momento, explicándote qué es.', permisos: true, cta: 'Entendido' },
-  ...NIVELES.map(n => ({ nivel: n, eyebrow: `Nivel ${n[0]} · ${n[4]}`, h1: n[2], lead: n[3], doneWhen: n[5] })),
+  ...PASOS.map(p => {
+    const delNivel = PASOS.filter(q => q[1] === p[1]);
+    const n = delNivel.length > 1 ? ` · paso ${delNivel.indexOf(p) + 1} de ${delNivel.length}` : '';
+    return { paso: p, eyebrow: `Nivel ${p[1]}${n} · ${p[6]}${p[8] ? (p[1] === '03' ? ' · recomendado' : ' · opcional') : ''}`, h1: p[4], lead: p[5], doneWhen: p[7] };
+  }),
   { eyebrow: 'Listo', h1: '¡Lo lograste!', lead: 'Tu agente ya te conoce, recuerda y trabaja a tu manera. Mirá todo lo que armaste en tu mapa de progreso.', prompt: 'Abrime el mapa de progreso (progreso/mapa-de-progreso.html).', cta: 'Copiar pedido', final: true },
 ];
+const posActual = PASOS.findIndex(p => p[0] === estado.actual);
 pantallas.forEach(p => {
-  if (!p.nivel) return;
-  if (estado.hechos.includes(p.nivel[0])) p.estado = 'hecho';
-  else if (p.nivel[0] === estado.actual) { p.estado = 'actual'; p.prompt = pedido(p.nivel); p.cta = 'Copiar pedido'; }
-  else p.estado = 'pendiente';
+  if (!p.paso) return;
+  const k = PASOS.indexOf(p.paso);
+  if (estado.hechos.includes(p.paso[0])) p.estado = 'hecho';
+  else if (p.paso[0] === estado.actual) { p.estado = 'actual'; p.prompt = pedido(p.paso); p.cta = 'Copiar pedido'; }
+  else p.estado = (p.paso[8] && (estado.terminado || k < posActual)) ? 'salteado' : 'pendiente';
 });
 
 const screen = document.getElementById('screen');
 const nav = document.querySelector('.dots');
 const toast = document.querySelector('.toast');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const inicio = estado.terminado ? pantallas.length - 1 : (estado.hechos.length ? NIVELES.findIndex(n => n[0] === estado.actual) + 2 : 0);
+const inicio = estado.terminado ? pantallas.length - 1 : (estado.hechos.length ? posActual + 2 : 0);
 let i = inicio;
 
 nav.innerHTML = pantallas.map((p, n) => `<button class="dot" aria-label="Pantalla ${n + 1}: ${esc(p.eyebrow)}"></button>`).join('');
@@ -125,10 +142,12 @@ const dots = [...nav.children];
 
 function render(foco) {
   const p = pantallas[i];
-  const badge = p.estado === 'hecho' ? '<span class="badge">✓ hecho</span>' : p.estado === 'actual' ? '<span class="badge">· en curso</span>' : '';
+  const badge = { hecho: '<span class="badge">✓ hecho</span>', actual: '<span class="badge">· en curso</span>', salteado: '<span class="badge">· salteado</span>' }[p.estado] || '';
   let html = `<p class="eyebrow">${esc(p.eyebrow)}${badge}</p><h1>${esc(p.h1)}</h1><p class="lead">${esc(p.lead)}</p>`;
   if (p.permisos) html += `<div class="card">${PERMISOS.map(([t, b, s, tag]) => `<div class="row"><div class="icon ${t}" aria-hidden="true">${t === 'ok' ? '✓' : '◷'}</div><div><b>${b}</b><span>${s}</span></div>${tag ? `<div class="tag">${tag}</div>` : ''}</div>`).join('')}</div><p class="note">Con Claude Code, lo de la marca ✓ ya no te lo pregunta una vez que aceptaste esta carpeta. Con otro agente, puede pedírtelo igual: aprobalo, ya está anunciado.</p>`;
-  if (p.estado === 'pendiente') html += `<p class="note">Todavía no llegaste: los niveles van en orden. Tu agente te trae acá cuando termines el anterior.</p>`;
+  if (p.estado === 'pendiente') html += PASOS.indexOf(p.paso) < posActual ? `<p class="note">Quedó sin terminar: pedíselo a tu agente antes de seguir.</p>` : `<p class="note">Todavía no llegaste: los pasos van en orden. Tu agente te trae acá cuando termines el anterior.</p>`;
+  if (p.estado === 'salteado') html += `<p class="note">Lo salteaste. Si lo querés hacer, pedíselo a tu agente cuando quieras.</p>`;
+  if (p.estado === 'actual' && p.paso[8]) html += `<p class="note">${p.paso[1] === '03' ? 'Si preferís no usar Obsidian, decile a tu agente "salteá Obsidian": el nivel funciona igual con archivos de texto.' : 'Es opcional: si no lo querés, decile a tu agente "salteá este paso".'}</p>`;
   if (p.prompt) html += `<h2>Pegale esto a tu agente</h2><div class="prompt" id="prompt">${esc(p.prompt)}</div>`;
   if (p.doneWhen) html += `<h2>Sabés que terminaste cuando</h2><p class="done-when">${esc(p.doneWhen)}</p>`;
   html += '<div class="actions">';

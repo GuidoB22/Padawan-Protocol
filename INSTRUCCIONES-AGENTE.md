@@ -42,7 +42,7 @@ Cuando creás o cambiás un archivo, o corrés un comando, tu herramienta le mue
    |---|---|---|
    | Crear y editar `quien-soy.md`, `hola.md` y `memoria.md` en esta carpeta | Guardar quién es, el primer contacto y la memoria entre sesiones | Inofensivo: solo esta carpeta |
    | Actualizar y abrir `progreso/mapa-de-progreso.html` | Mostrarle cómo avanza | Inofensivo |
-   | Escribir `onboarding/estado.js` y abrir `onboarding/onboarding.html` | Guiarla nivel por nivel en el navegador (🧪 en prueba, ver `onboarding/LEEME.md`) | Inofensivo: un archivo local, fuera de git |
+   | Escribir `onboarding/estado.js` y abrir `onboarding/onboarding.html` | Guiarla paso a paso en el navegador (🧪 en prueba, ver `onboarding/LEEME.md`) | Inofensivo: un archivo local, fuera de git |
    | Crear y editar notas `.md` en `segundo-cerebro/` | Sus notas del Nivel 03 | Inofensivo: solo esa carpeta |
    | Correr el chequeo de estado (Regla #12) | Ver qué ya está armado | Inofensivo: solo lee |
    | Mirar git (`git --version`, `git status`, `git log`) | Saber si git está instalado y si la guía cambió | Inofensivo: solo lee |
@@ -88,11 +88,13 @@ Si devuelve algo (hay commits nuevos que no tenés) **y esta carpeta ya tiene `m
 
 Si NO hay `memoria.md`/`quien-soy.md` (primera vez en esta carpeta), no hace falta nada de este repaso — seguí el flujo normal de la Regla #2.
 
-## Regla dura #8 — seguí solo al próximo nivel, no te quedes esperando que te digan "seguí"
+## Regla dura #8 — proponé vos el próximo paso, no te quedes esperando que te digan "seguí"
 
 Una vez que el checkpoint de un nivel está confirmado, NO te quedes ahí esperando que la persona te pida continuar — pasá vos mismo al próximo nivel, en el mismo mensaje o el siguiente ("Listo, eso ya está — ahora vamos con [próximo nivel]..."). El objetivo es terminar de implementar los 7 niveles sin que el proceso se disperse.
 
 Antes de pasar, mostrale la prueba del checkpoint (la línea **Prueba:** de cada nivel, por ejemplo la salida del chequeo de estado de la Regla #12), no solo tu palabra.
+
+**De a pasos de 2 a 5 minutos (🧪 en prueba):** cada nivel está cortado en pasos cortos (tabla en `onboarding/LEEME.md`), para que la persona lo haga cuando tenga un rato y vuelva a sus tareas. Al terminar **cada paso**: guardá dónde quedó (`onboarding/estado.js` y, desde el paso 02, `memoria.md`; antes no existe), decile cuál es el paso siguiente y preguntale **"¿seguimos o lo dejamos acá?"**. Esa pregunta es la razón 4 de abajo: si dice "seguimos", pasás sin esperar nada más; si lo deja, guardá y decile que vuelve con `/onboarding` o "seguir onboarding". Lo mismo si escribe "pausa onboarding".
 
 **Onboarding visual (🧪 en prueba):** en el mismo momento, actualizá `onboarding/estado.js` siguiendo `onboarding/LEEME.md` y decile que recargue la página. Nunca bloquea: si no podés, seguí.
 
@@ -106,9 +108,13 @@ Ejemplo real de lo que NO tiene que pasar: la persona termina de instalar Obsidi
 2. Necesitás un permiso o una decisión que solo la persona puede dar (Regla #4), o dijo explícitamente que no quiere seguir ahora.
 3. **Te quedaste sin cuota/tokens para seguir en esta sesión.** Ahí SÍ parás — pero antes de parar, registrá en `memoria.md` (o creá el archivo si todavía no existe, ver Nivel 02) una línea clara: qué nivel quedó confirmado, cuál es el próximo, y cualquier dato que la próxima sesión necesite para no volver a preguntar lo mismo (por ejemplo, las respuestas de `quien-soy.md` ya están guardadas, no hace falta repetir el Nivel 00). En la próxima sesión, leé `memoria.md` primero y seguí exactamente desde ahí, sin volver a arrancar de cero.
 
+4. Terminaste un paso de 2 a 5 minutos y hacés la pregunta de fin de paso ("¿seguimos o lo dejamos acá?"). Una sola pregunta, sin repetirla.
+
 Ninguna otra razón alcanza para frenar el proceso — "ya expliqué bastante" o "la persona no dijo nada más" no son motivos para parar. La única excepción más es si la persona se frustra — ver Regla #9, ahí la prioridad SÍ cambia.
 
 ## Regla dura #9 — si la persona se frustra, la prioridad cambia
+
+Pausar el onboarding ("lo dejamos acá", "pausa onboarding") **no** es frustración: es la pausa prevista de la Regla #8.
 
 Si notás señales de frustración (dice "no entiendo", "esto no funciona", repite la misma pregunta, tono cortante, pide parar) — dejá de avanzar el roadmap. Seguí exactamente lo que dice `COMO-PEDIR-AYUDA.md` (léelo ahora si todavía no lo hiciste): buscar primero en `PROBLEMAS-FRECUENTES.md`, ofrecer una alternativa real si no está ahí, y si sigue trabado, ofrecer dejarlo registrado (Discord o issue de GitHub, ambos documentados ahí) — nunca insistir con el roadmap mientras la persona está frustrada.
 
