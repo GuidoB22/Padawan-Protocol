@@ -11,12 +11,12 @@ Si llevás varios proyectos con el mismo agente y la misma conversación, tarde 
 
 La solución es la de una oficina ordenada: **un cajón por proyecto**, cada uno con su hoja de "dónde quedamos", y al final del día cerrás el cajón. Al otro día abrís solo el que vas a usar.
 
-## Antes de empezar: una carpeta raíz, por ejemplo `TrabajoConAI/`
+## Antes de empezar: una carpeta raíz, por ejemplo `TrabajoConIA/`
 
-Tus proyectos **no van adentro de la carpeta de esta guía**. Creá una carpeta aparte, por ejemplo `TrabajoConAI/` en tus Documentos. Esa es tu **raíz**: adentro van las **categorías** (de lo más general) y, adentro de cada una, cada proyecto o curso (lo más puntual).
+Tus proyectos **no van adentro de la carpeta de esta guía**. Creá una carpeta aparte, por ejemplo `TrabajoConIA/` en tus Documentos. Esa es tu **raíz**: adentro van las **categorías** (de lo más general) y, adentro de cada una, cada proyecto o curso (lo más puntual).
 
 ```
-TrabajoConAI/              tus reglas de siempre (un CLAUDE.md)
+TrabajoConIA/              tus reglas de siempre (un CLAUDE.md)
 ├─ Proyectos/              una categoría
 │  └─ reportes-ventas/     un proyecto: sus 4 archivos (abajo)
 │     ├─ fuentes/          opcional: lo que te pasan
@@ -30,7 +30,7 @@ TrabajoConAI/              tus reglas de siempre (un CLAUDE.md)
 
 **Cada carpeta hereda las reglas de la de arriba.** En Claude Code esto viene gratis: cuando abrís el agente en la carpeta de un proyecto, al arrancar lee el `CLAUDE.md` de esa carpeta y también el de cada carpeta de arriba. Así carga **solo** lo de su carpeta y lo de arriba, nunca lo de al lado: no mezcla contextos ni gasta de más. Con otro agente, preguntale cuál es el equivalente.
 
-**¿Y los skills generales?** Van en `~/.claude/skills/` (ver la Acción): los ven todos tus proyectos. No los pongas en `TrabajoConAI/.claude/skills/`: abriendo un proyecto, Claude Code no siempre los encuentra.
+**¿Y los skills generales?** Van en `~/.claude/skills/` (ver la Acción): los ven todos tus proyectos. No los pongas en `TrabajoConIA/.claude/skills/`: abriendo un proyecto, Claude Code no siempre los encuentra.
 
 Cada proyecto tiene 4 archivos:
 
@@ -96,7 +96,7 @@ Los skills tienen que quedar en `~/.claude/skills/` (`~` es tu carpeta de usuari
 
 Después:
 
-1. Abrí el agente en tu carpeta raíz (por ejemplo `TrabajoConAI/`) y escribí `/alta-proyecto`. Respondé las preguntas.
+1. Abrí el agente en tu carpeta raíz (por ejemplo `TrabajoConIA/`) y escribí `/alta-proyecto`. Respondé las preguntas.
 2. Cerrá esa conversación y abrí el agente **en la carpeta que te mostró al final** (la del proyecto nuevo).
 3. Trabajá un rato, corré `/cerrarsesion` y cerrá la conversación.
 4. Abrí otra en **esa misma carpeta** y escribí `retomar <proyecto>`.

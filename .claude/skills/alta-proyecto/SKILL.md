@@ -23,7 +23,7 @@ Como maximo 4 preguntas por ronda, con la opcion recomendada primero. Nunca inve
 **Ronda 2**
 5. **Accesos.** Que necesita conectar la tarea (correo, una carpeta compartida, una planilla). Si no sabe, deducilos del objetivo y proponelos.
 6. **Como sabemos que salio bien.** Un archivo, un numero o una lista que se pueda revisar.
-7. **Donde va la carpeta.** Por defecto `<carpeta actual>/<Categoria>/<nombre>`. Mostrale la ruta completa. Si la carpeta actual es la de esta guia (tiene `INSTRUCCIONES-AGENTE.md`), frena: los proyectos van en una carpeta raiz aparte, por ejemplo `TrabajoConAI/` (caso 07).
+7. **Donde va la carpeta.** Por defecto `<carpeta actual>/<Categoria>/<nombre>`. Mostrale la ruta completa. Si la carpeta actual es la de esta guia (tiene `INSTRUCCIONES-AGENTE.md`), frena: los proyectos van en una carpeta raiz aparte, por ejemplo `TrabajoConIA/` (caso 07).
 
 ## 2. Armar la carpeta
 
@@ -36,7 +36,7 @@ Como maximo 4 preguntas por ronda, con la opcion recomendada primero. Nunca inve
 3. Por cada acceso que falte: una guia corta (que es, donde se configura, que permiso pide) y una linea `⚠️ acceso pendiente: <nombre>` en Bloqueos. Sacala de la documentacion oficial de esa herramienta o de los casos 03 y 04 (https://github.com/GuidoB22/Padawan-Protocol/tree/master/casos-de-uso); si no la tenes, decilo con ⚠️ y pedile el link oficial. No inventes pasos. No configures nada y no escribas claves: eso lo hace la persona.
 4. **Bloquear el envio con un permiso.** El `CLAUDE.md` es una guia que el agente puede pasar por alto; un permiso de Claude Code, no. Si un acceso puede mandar cosas a personas (por ejemplo, un MCP de correo), propone agregar en `.claude/settings.json` del proyecto una regla `deny` para **cada** herramienta que envia (enviar, responder, reenviar, mandar un borrador…), con su nombre real: `{"permissions": {"deny": ["mcp__<servidor>__<herramienta>", ...]}}`. Antes, mostrale el archivo exacto, que cambia y que se deshace borrando esa linea o el archivo, y espera su si. Decile el limite: vale solo en Claude Code, solo si abre el agente en esa carpeta, y solo para las herramientas listadas. Si el acceso todavia no esta conectado, anota en Bloqueos: `⚠️ al conectar <acceso>: bloquear sus herramientas de envio`.
 5. Faltan `CLAUDE.md` mas arriba → ofrece crearlos. Antes, mostrale el texto exacto y que se deshace borrando el archivo, y espera su si:
-   - **La raiz** (por ejemplo `TrabajoConAI/`): las reglas de siempre del caso 07 (las mismas que van en el del proyecto).
+   - **La raiz** (por ejemplo `TrabajoConIA/`): las reglas de siempre del caso 07 (las mismas que van en el del proyecto).
    - **La categoria**: dos lineas, nombre y para que es (ej.: "Proyectos: lo que hago en mi puesto de ventas").
 
 ## 3. Cerrar
