@@ -21,7 +21,7 @@ Es una ayuda visual: **nunca bloquea**. Si no podés actualizarla o abrirla, seg
    - `hechos`: los niveles con checkpoint confirmado.
    - `nivel_actual`: el siguiente nivel.
 2. **Cuándo:** después del chequeo de estado del skill `onboarding` (o de la Regla #12) y cada vez que confirmás el checkpoint de un nivel (Regla #8).
-3. **Abrila una sola vez por sesión**, con el comando de su sistema, tal cual: Windows `start "" "onboarding\onboarding.html"`, Mac `open onboarding/onboarding.html`, Linux `xdg-open onboarding/onboarding.html`. Después de cada checkpoint, alcanza con decirle que la recargue.
+3. **Abrila una sola vez por sesión**, con el comando de su sistema, tal cual: Windows `start "" "onboarding\onboarding.html"` (en Git Bash o cmd) o `Start-Process "onboarding\onboarding.html"` (en PowerShell), Mac `open onboarding/onboarding.html`, Linux `xdg-open onboarding/onboarding.html`. Después de cada checkpoint, alcanza con decirle que la recargue.
 4. **Si retoma otro día**, rehacé `estado.js` desde `memoria.md`.
 
 Con Claude Code, escribir `onboarding/estado.js` y abrir la página con esos comandos ya está aprobado en `.claude/settings.json` (Regla dura #4).

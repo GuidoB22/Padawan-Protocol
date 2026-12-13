@@ -21,6 +21,7 @@
       "Bash(open progreso/mapa-de-progreso.html)",
       "Bash(xdg-open progreso/mapa-de-progreso.html)",
       "Bash(start \"\" \"onboarding\\onboarding.html\")",
+      "PowerShell(Start-Process \"onboarding\\onboarding.html\")",
       "Bash(open onboarding/onboarding.html)",
       "Bash(xdg-open onboarding/onboarding.html)"
     ]
