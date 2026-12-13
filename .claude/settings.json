@@ -6,6 +6,8 @@
       "Edit(/hola.md)",
       "Edit(/memoria.md)",
       "Edit(/progreso/mapa-de-progreso.html)",
+      "Edit(/onboarding/estado.js)",
+      "Edit(/segundo-cerebro/**/*.md)",
       "Bash(bash scripts/chequeo-estado.sh)",
       "Bash(powershell -NoProfile -ExecutionPolicy Bypass -File scripts/chequeo-estado.ps1)",
       "PowerShell(powershell -NoProfile -ExecutionPolicy Bypass -File scripts/chequeo-estado.ps1)",
@@ -17,7 +19,11 @@
       "PowerShell(git log *)",
       "Bash(start \"\" \"progreso\\mapa-de-progreso.html\")",
       "Bash(open progreso/mapa-de-progreso.html)",
-      "Bash(xdg-open progreso/mapa-de-progreso.html)"
+      "Bash(xdg-open progreso/mapa-de-progreso.html)",
+      "Bash(start \"\" \"onboarding\\onboarding.html\")",
+      "PowerShell(Start-Process \"onboarding\\onboarding.html\")",
+      "Bash(open onboarding/onboarding.html)",
+      "Bash(xdg-open onboarding/onboarding.html)"
     ]
   }
 }

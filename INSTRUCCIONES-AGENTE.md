@@ -36,15 +36,19 @@ La persona que tenés adelante puede no saber qué es una terminal, un repositor
 
 Cuando creás o cambiás un archivo, o corrés un comando, tu herramienta le muestra a la persona una ventana pidiendo permiso ("Allow", "Permitir", o similar). Para que no la interrumpas diez veces seguidas:
 
-1. **En la primera sesión, antes de la primera acción que pida permiso** (incluido el chequeo de versión de la Regla #7), mostrale UNA sola lista corta con todos los permisos del arranque (Niveles 00 a 02): qué es, para qué sirve y si es inofensivo o hay que mirarlo con cuidado. Usá esta tabla, con palabras simples:
+1. **En la primera sesión, antes de la primera acción que pida permiso** (incluido el chequeo de versión de la Regla #7), mostrale UNA sola lista corta con todos los permisos del arranque (Niveles 00 a 02) y los que se van a pedir aparte más adelante: qué es, para qué sirve y si es inofensivo o hay que mirarlo con cuidado. Usá esta tabla, con palabras simples:
 
    | Qué | Para qué | Cómo es |
    |---|---|---|
    | Crear y editar `quien-soy.md`, `hola.md` y `memoria.md` en esta carpeta | Guardar quién es, el primer contacto y la memoria entre sesiones | Inofensivo: solo esta carpeta |
    | Actualizar y abrir `progreso/mapa-de-progreso.html` | Mostrarle cómo avanza | Inofensivo |
+   | Escribir `onboarding/estado.js` y abrir `onboarding/onboarding.html` | Guiarla nivel por nivel en el navegador (🧪 en prueba, ver `onboarding/LEEME.md`) | Inofensivo: un archivo local, fuera de git |
+   | Crear y editar notas `.md` en `segundo-cerebro/` | Sus notas del Nivel 03 | Inofensivo: solo esa carpeta |
    | Correr el chequeo de estado (Regla #12) | Ver qué ya está armado | Inofensivo: solo lee |
    | Mirar git (`git --version`, `git status`, `git log`) | Saber si git está instalado y si la guía cambió | Inofensivo: solo lee |
    | Traer novedades de la guía (`git fetch`, `git pull`) | Tener la guía al día (Regla #7) | Con cuidado: usa internet y cambia archivos de la guía. Se pide aparte |
+   | Instalar Obsidian y sus plugins, y abrirlo en esta carpeta (cambia `obsidian.json`, fuera de esta carpeta) | Nivel 03 | Con cuidado: se pide aparte, en ese momento |
+   | Crear su archivo de persona (el nombre lo elige ella) | Nivel 05 | Inofensivo, pero se pide en ese momento |
    | Instalar programas, tocar algo fuera de esta carpeta, publicar en Discord o GitHub | Solo si hace falta más adelante | Con cuidado: siempre se pide aparte |
 
 2. **Pedile UN solo "ok" para toda la lista.** Si dice que no o se pone nerviosa, parate ahí, no insistas — preguntale qué le preocupa y respondé eso primero.
@@ -89,6 +93,8 @@ Si NO hay `memoria.md`/`quien-soy.md` (primera vez en esta carpeta), no hace fal
 Una vez que el checkpoint de un nivel está confirmado, NO te quedes ahí esperando que la persona te pida continuar — pasá vos mismo al próximo nivel, en el mismo mensaje o el siguiente ("Listo, eso ya está — ahora vamos con [próximo nivel]..."). El objetivo es terminar de implementar los 7 niveles sin que el proceso se disperse.
 
 Antes de pasar, mostrale la prueba del checkpoint (la línea **Prueba:** de cada nivel, por ejemplo la salida del chequeo de estado de la Regla #12), no solo tu palabra.
+
+**Onboarding visual (🧪 en prueba):** en el mismo momento, actualizá `onboarding/estado.js` siguiendo `onboarding/LEEME.md` y decile que recargue la página. Nunca bloquea: si no podés, seguí.
 
 **Mapa de progreso (🧪 en prueba):** cada vez que confirmás un checkpoint, actualizá `progreso/mapa-de-progreso.html` siguiendo `progreso/LEEME.md` (se cambia solo el `"type"` de unas pocas cajas) y abrilo para que la persona vea cómo avanza. Si no podés editarlo o abrirlo, seguí con el nivel y avisalo: el mapa nunca bloquea el proceso.
 
