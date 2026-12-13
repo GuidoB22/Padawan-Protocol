@@ -15,7 +15,7 @@ metadata:
 La carpeta actual (o una de arriba) tiene que tener `estado.md`. `<proyecto>` es el nombre de esa carpeta.
 
 - Si el nombre que escribio la persona no coincide, deciselo en una linea y pregunta cual quiere. Despues frena.
-- Si no hay `estado.md`, no asumas que se perdio el trabajo. Decile: *"no veo `estado.md` en esta carpeta — puede que estemos en una carpeta distinta a la del proyecto. ¿Podés confirmar la ruta?"* Si estas en una carpeta de arriba (por ejemplo, `Proyectos/`), lista las subcarpetas que tienen `estado.md`, sin leerlas, para que elija. Despues frena: tiene que abrir el agente en la carpeta del proyecto.
+- Si no hay `estado.md`, no asumas que se perdio el trabajo. Decile: *"no veo `estado.md` en esta carpeta — puede que estemos en una carpeta distinta a la del proyecto. ¿Podés confirmar la ruta?"* Si estas en una carpeta de arriba (por ejemplo, la carpeta raiz), lista las subcarpetas que tienen `estado.md`, sin leerlas, para que elija. Despues frena: tiene que abrir el agente en la carpeta del proyecto.
 
 ## 2. Leer solo esto
 

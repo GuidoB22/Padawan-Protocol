@@ -11,19 +11,26 @@ Si llevás varios proyectos con el mismo agente y la misma conversación, tarde 
 
 La solución es la de una oficina ordenada: **un cajón por proyecto**, cada uno con su hoja de "dónde quedamos", y al final del día cerrás el cajón. Al otro día abrís solo el que vas a usar.
 
-## Antes de empezar: una carpeta `Proyectos/`
+## Antes de empezar: una carpeta raíz, por ejemplo `TrabajoConAI/`
 
-Tus proyectos **no van adentro de la carpeta de esta guía**. Creá una carpeta aparte, por ejemplo `Proyectos/` en tus Documentos. Esa es tu **raíz**: adentro van las categorías y, adentro de cada una, los proyectos.
+Tus proyectos **no van adentro de la carpeta de esta guía**. Creá una carpeta aparte, por ejemplo `TrabajoConAI/` en tus Documentos. Esa es tu **raíz**: adentro van las **categorías** (de lo más general) y, adentro de cada una, cada proyecto o curso (lo más puntual).
 
 ```
-Proyectos/             tus reglas de siempre (un CLAUDE.md)
-└─ Trabajo/            una categoría
-   └─ reportes-ventas/ un proyecto
+TrabajoConAI/              tus reglas de siempre (un CLAUDE.md)
+├─ Proyectos/              una categoría
+│  └─ reportes-ventas/     un proyecto: sus 4 archivos (abajo)
+│     ├─ fuentes/          opcional: lo que te pasan
+│     └─ trabajo/          opcional: lo que hacen juntos
+├─ Cursos/
+│  └─ excel-avanzado/
+└─ Finanzas/               solo resúmenes: nada de DNI ni números de cuenta
 ```
 
-`/alta-proyecto` te ofrece crear el `CLAUDE.md` de `Proyectos/` y el de la categoría si faltan.
+`/alta-proyecto` te ofrece crear el `CLAUDE.md` de la raíz y el de la categoría si faltan. Las carpetas `fuentes/` y `trabajo/` las creás vos si te sirven; si querés que el agente no toque `fuentes/`, decíselo en el `CLAUDE.md` del proyecto.
 
-**Cada carpeta hereda las reglas de la de arriba.** En Claude Code esto viene gratis: cuando abrís el agente en la carpeta de un proyecto, lee el `CLAUDE.md` de esa carpeta y también el de cada carpeta de arriba. Con otro agente, preguntale cuál es el equivalente.
+**Cada carpeta hereda las reglas de la de arriba.** En Claude Code esto viene gratis: cuando abrís el agente en la carpeta de un proyecto, al arrancar lee el `CLAUDE.md` de esa carpeta y también el de cada carpeta de arriba. Así carga **solo** lo de su carpeta y lo de arriba, nunca lo de al lado: no mezcla contextos ni gasta de más. Con otro agente, preguntale cuál es el equivalente.
+
+**¿Y los skills generales?** Van en `~/.claude/skills/` (ver la Acción): los ven todos tus proyectos. No los pongas en `TrabajoConAI/.claude/skills/`: abriendo un proyecto, Claude Code no siempre los encuentra.
 
 Cada proyecto tiene 4 archivos:
 
@@ -49,7 +56,7 @@ Están en [`.claude/skills/`](../.claude/skills/) de esta guía.
 
 ## El ritual diario
 
-1. Abrí el agente **en la carpeta del proyecto** (no en `Proyectos/`).
+1. Abrí el agente **con la carpeta del proyecto como carpeta principal** (no la raíz ni la categoría). Para cambiar de proyecto, abrí otra conversación. No agregues la carpeta de otro proyecto a la misma: el agente vería sus archivos pero no sus reglas (su `CLAUDE.md` no se carga).
 2. Escribí `retomar <proyecto>`.
 3. Trabajá.
 4. Al terminar: `/cerrarsesion`.
@@ -89,14 +96,14 @@ Los skills tienen que quedar en `~/.claude/skills/` (`~` es tu carpeta de usuari
 
 Después:
 
-1. Abrí el agente en tu carpeta `Proyectos/` y escribí `/alta-proyecto`. Respondé las preguntas.
+1. Abrí el agente en tu carpeta raíz (por ejemplo `TrabajoConAI/`) y escribí `/alta-proyecto`. Respondé las preguntas.
 2. Cerrá esa conversación y abrí el agente **en la carpeta que te mostró al final** (la del proyecto nuevo).
 3. Trabajá un rato, corré `/cerrarsesion` y cerrá la conversación.
 4. Abrí otra en **esa misma carpeta** y escribí `retomar <proyecto>`.
 
 ## Checkpoint
 
-- [ ] Tengo una carpeta `Proyectos/` fuera de esta guía, con un proyecto adentro que tiene `CLAUDE.md`, `estado.md`, `decisiones.md` y `biblia.md`.
+- [ ] Tengo una carpeta raíz fuera de esta guía, con una categoría y un proyecto adentro que tiene `CLAUDE.md`, `estado.md`, `decisiones.md` y `biblia.md`.
 - [ ] El `CLAUDE.md` tiene un ejemplo de lo que quiero recibir.
 - [ ] Corrí `/cerrarsesion`, cerré la conversación y `retomar` me dijo bien dónde había quedado.
 - [ ] Corrí `/historial` y entendí lo que me mostró.
