@@ -50,6 +50,8 @@ Con esto armado, decile a la persona en 1-2 frases dónde está parada, y si fal
 
 ## 3. Continuar
 
+Antes de seguir, escribí `onboarding/estado.js` con el estado que mostró el chequeo y abrile la guía visual `onboarding/onboarding.html` (🧪 en prueba), una sola vez por sesión, como dice `onboarding/LEEME.md`. Si no se puede, seguí por el chat: nunca bloquea.
+
 Seguí desde el nivel que corresponde según el estado de arriba, respetando el orden fijo de `INSTRUCCIONES-AGENTE.md`. Si no hay nada de la tabla de arriba, es sesión 100% nueva: mostrá `FASES.md` y arrancá por `niveles/00-contexto.md`, como dice "Cómo arrancar" en `INSTRUCCIONES-AGENTE.md`.
 
 ## Nota — esto es específico de Claude Code

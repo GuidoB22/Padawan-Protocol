@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Padawan Protocol — Onboarding</title>
+<!--
+  Guía visual del onboarding (🧪 en prueba). No usa internet ni ejecuta nada:
+  la pantalla del nivel en curso trae un pedido para copiar en el chat del agente.
+  El estado vive en onboarding/estado.js (local, fuera de git). Ver onboarding/LEEME.md.
+-->
+<script src="estado.js"></script>
+<style>
+  :root { --bg:#fbfbfd; --surface:#fff; --text:#1d1d1f; --muted:#6e6e73; --line:#e5e5ea; --accent:#0071e3; --on-accent:#fff; --ok:#17733f; --wait:#9a5200; --r:18px; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#000; --surface:#1c1c1e; --text:#f5f5f7; --muted:#a1a1a6; --line:#2c2c2e; --accent:#2997ff; --on-accent:#000; --ok:#30d158; --wait:#ff9f0a; } }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--bg); color: var(--text); font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+  header, main { width: 100%; max-width: 720px; padding-left: 24px; padding-right: 24px; }
+  header { padding-top: 22px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .brand { font-weight: 600; font-size: 15px; }
+  .dots { display: flex; flex-wrap: wrap; }
+  .dot { width: 26px; height: 26px; border: 0; padding: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+  .dot::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--muted); }
+  .dot.done::before { background: var(--muted); }
+  .dot.on::before { background: var(--accent); border-color: var(--accent); transform: scale(1.25); }
+  main { flex: 1; padding-top: 44px; padding-bottom: 44px; display: flex; align-items: center; }
+  .screen { width: 100%; animation: in .45s ease both; }
+  @keyframes in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .eyebrow { color: var(--muted); font-size: 15px; font-weight: 500; margin: 0 0 10px; }
+  .badge { margin-left: 8px; color: var(--ok); font-weight: 600; }
+  h1 { font-size: clamp(34px, 6vw, 52px); line-height: 1.08; letter-spacing: -.025em; margin: 0 0 18px; }
+  .lead { font-size: 21px; color: var(--muted); max-width: 36ch; margin: 0 0 34px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 6px 22px; margin-bottom: 30px; }
+  .row { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .row:last-child { border-bottom: 0; }
+  .icon { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; font-weight: 700; }
+  .icon.ok { color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, transparent); }
+  .icon.wait { color: var(--wait); background: color-mix(in srgb, var(--wait) 14%, transparent); }
+  .row b { display: block; font-weight: 600; }
+  .row span { color: var(--muted); font-size: 15px; }
+  .tag { margin-left: auto; font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .note { color: var(--muted); font-size: 15px; margin: -14px 0 30px; }
+  .prompt { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 20px 22px; margin: 0 0 22px; font: 15px/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace; white-space: pre-wrap; }
+  h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 0 0 6px; }
+  .done-when { margin: 0 0 30px; color: var(--muted); }
+  .actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  button.cta { font: inherit; font-weight: 500; border: 0; cursor: pointer; border-radius: 980px; padding: 14px 28px; background: var(--accent); color: var(--on-accent); }
+  button.ghost { font: inherit; border: 0; cursor: pointer; background: none; color: var(--accent); padding: 14px 8px; }
+  button.cta:active { transform: scale(.97); }
+  :focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 3px; }
+  .toast { position: fixed; bottom: 28px; left: 50%; transform: translate(-50%, 20px); opacity: 0; background: var(--text); color: var(--bg); padding: 10px 20px; border-radius: 980px; font-size: 15px; transition: all .3s; pointer-events: none; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  footer { font-size: 13px; color: var(--muted); padding: 0 24px 24px; text-align: center; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Padawan Protocol</div>
+  <nav class="dots" aria-label="Pantallas"></nav>
+</header>
+<main><section class="screen" id="screen" tabindex="-1"></section></main>
+<footer>🧪 En prueba · ← → para moverte · Esta página no hace nada sola: lo hace tu agente. Si se ve vieja, recargala (F5 o Cmd+R).</footer>
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script>
+const NIVELES = [
+  ['00', 'contexto', 'Que te conozca.', 'Tu agente te hace 3 preguntas y guarda quién sos.', '2 min', 'Existe quien-soy.md y tu agente te resume tus respuestas en una frase.'],
+  ['01', 'fundamentos', 'Que todo funcione.', 'Confirman juntos que la herramienta anda y anotás tu carpeta.', '3 min', 'Tu agente crea un archivo, te dice la ruta de la carpeta y tu sistema operativo.'],
+  ['02', 'memoria-persistente', 'Que no se olvide.', 'Tu agente guarda lo importante en memoria.md y la próxima vez arranca desde ahí.', '3 min', 'En una sesión nueva, le preguntás "¿qué hicimos la última vez?" y responde sin que se lo repitas.'],
+  ['03', 'segundo-cerebro', 'Ordená lo que sabés.', 'Tus primeras notas conectadas y, si querés, Obsidian para verlas lindas.', '10-15 min, más si instalás Obsidian', 'Le preguntás algo sobre tu tema y responde con lo que escribiste en tus notas, diciéndote de cuál lo sacó.'],
+  ['04', 'vocabulario-y-patrones', 'Una cosa a la vez.', 'Definís cómo organizar tu trabajo y cuándo tu agente tiene que frenar.', '5 min', 'Tu agente frena en el freno de mano y te avisa si querés arrancar dos tareas a la vez.'],
+  ['05', 'persona-propia', 'Tu forma de trabajar.', 'Escribís con tu agente tu propio archivo de instrucciones.', '10 min', 'En una sesión nueva tu agente te frena igual, con tu tono, sin que se lo recuerdes.'],
+  ['06', 'avanzado-opcional', 'Para más adelante.', 'Lectura opcional para cuando lo de antes te quede chico.', '5 min', 'Es opcional: no tiene checkpoint.'],
+];
+
+// Estado: lo escribe el agente en estado.js. Si falta o está roto, la página igual funciona.
+function leerEstado() {
+  const e = (typeof window.PADAWAN_ESTADO === 'object' && window.PADAWAN_ESTADO) || {};
+  const ids = NIVELES.map(n => n[0]);
+  const hechos = Array.isArray(e.hechos) ? e.hechos.map(String).filter(h => ids.includes(h)) : [];
+  let actual = ids.includes(String(e.nivel_actual)) ? String(e.nivel_actual) : (ids.find(id => !hechos.includes(id)) || '');
+  const nombre = typeof e.nombre === 'string' ? e.nombre.replace(/[<>]/g, '').trim().slice(0, 40) : '';
+  return { nombre, hechos, actual, terminado: !actual };
+}
+const estado = leerEstado();
+
+const pedido = n => `Seguimos con el Nivel ${n[0]} (niveles/${n[0]}-${n[1]}.md).
+Guiame paso a paso, de a uno. Si algo pide permiso,
+explicámelo en una frase antes.`;
+
+const PERMISOS = [
+  ['ok', 'Escribir tus notas', 'quien-soy.md, hola.md, memoria.md y tus notas .md en segundo-cerebro/', ''],
+  ['ok', 'Mirar cómo está todo', 'El chequeo de estado y git de solo lectura', ''],
+  ['ok', 'Actualizar tus páginas de avance', 'Esta guía y el mapa de progreso, y abrirlas', ''],
+  ['wait', 'Traer novedades de la guía', 'Usa internet', 'Al empezar cada sesión'],
+  ['wait', 'Instalar Obsidian y sus plugins', 'Te muestra el comando y cómo deshacerlo', 'Nivel 03'],
+  ['wait', 'Abrir Obsidian en tu carpeta', 'Cambia un archivo de Obsidian fuera de esta carpeta', 'Nivel 03'],
+  ['wait', 'Crear tu archivo de persona', 'El nombre lo elegís vos', 'Nivel 05'],
+];
+
+const pantallas = [
+  { eyebrow: 'Bienvenida', h1: estado.nombre ? `Hola, ${estado.nombre}.` : 'Hola.', lead: 'En unos 40-50 minutos, repartidos como quieras, tu agente va a conocerte, recordar lo que hacen juntos y ordenar lo que sabés.', cta: 'Empezar' },
+  { eyebrow: 'Antes de arrancar', h1: 'Lo que ya aprobaste.', lead: 'Lo de la marca ✓ ya lo anunció tu agente y le diste un solo ok. Lo demás te lo pide en su momento, explicándote qué es.', permisos: true, cta: 'Entendido' },
+  ...NIVELES.map(n => ({ nivel: n, eyebrow: `Nivel ${n[0]} · ${n[4]}`, h1: n[2], lead: n[3], doneWhen: n[5] })),
+  { eyebrow: 'Listo', h1: '¡Lo lograste!', lead: 'Tu agente ya te conoce, recuerda y trabaja a tu manera. Mirá todo lo que armaste en tu mapa de progreso.', prompt: 'Abrime el mapa de progreso (progreso/mapa-de-progreso.html).', cta: 'Copiar pedido', final: true },
+];
+pantallas.forEach(p => {
+  if (!p.nivel) return;
+  if (estado.hechos.includes(p.nivel[0])) p.estado = 'hecho';
+  else if (p.nivel[0] === estado.actual) { p.estado = 'actual'; p.prompt = pedido(p.nivel); p.cta = 'Copiar pedido'; }
+  else p.estado = 'pendiente';
+});
+
+const screen = document.getElementById('screen');
+const nav = document.querySelector('.dots');
+const toast = document.querySelector('.toast');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const inicio = estado.terminado ? pantallas.length - 1 : (estado.hechos.length ? NIVELES.findIndex(n => n[0] === estado.actual) + 2 : 0);
+let i = inicio;
+
+nav.innerHTML = pantallas.map((p, n) => `<button class="dot" aria-label="Pantalla ${n + 1}: ${esc(p.eyebrow)}"></button>`).join('');
+const dots = [...nav.children];
+
+function render(foco) {
+  const p = pantallas[i];
+  const badge = p.estado === 'hecho' ? '<span class="badge">✓ hecho</span>' : p.estado === 'actual' ? '<span class="badge">· en curso</span>' : '';
+  let html = `<p class="eyebrow">${esc(p.eyebrow)}${badge}</p><h1>${esc(p.h1)}</h1><p class="lead">${esc(p.lead)}</p>`;
+  if (p.permisos) html += `<div class="card">${PERMISOS.map(([t, b, s, tag]) => `<div class="row"><div class="icon ${t}" aria-hidden="true">${t === 'ok' ? '✓' : '◷'}</div><div><b>${b}</b><span>${s}</span></div>${tag ? `<div class="tag">${tag}</div>` : ''}</div>`).join('')}</div><p class="note">Con Claude Code, lo de la marca ✓ ya no te lo pregunta una vez que aceptaste esta carpeta. Con otro agente, puede pedírtelo igual: aprobalo, ya está anunciado.</p>`;
+  if (p.estado === 'pendiente') html += `<p class="note">Todavía no llegaste: los niveles van en orden. Tu agente te trae acá cuando termines el anterior.</p>`;
+  if (p.prompt) html += `<h2>Pegale esto a tu agente</h2><div class="prompt" id="prompt">${esc(p.prompt)}</div>`;
+  if (p.doneWhen) html += `<h2>Sabés que terminaste cuando</h2><p class="done-when">${esc(p.doneWhen)}</p>`;
+  html += '<div class="actions">';
+  if (p.cta) html += `<button class="cta">${p.cta}</button>`;
+  if (!p.cta && i < pantallas.length - 1) html += `<button class="cta" data-go="1">Siguiente</button>`;
+  if (i > 0) html += `<button class="ghost" data-go="-1">Atrás</button>`;
+  screen.innerHTML = html + '</div>';
+  screen.style.animation = 'none'; void screen.offsetWidth; screen.style.animation = '';
+  dots.forEach((d, n) => { d.classList.toggle('on', n === i); d.classList.toggle('done', pantallas[n].estado === 'hecho'); d.setAttribute('aria-current', n === i ? 'step' : 'false'); });
+  if (foco) (screen.querySelector('.cta') || screen).focus({ preventScroll: true });
+}
+
+function aviso(msg) { toast.textContent = msg; toast.classList.add('show'); clearTimeout(aviso.t); aviso.t = setTimeout(() => toast.classList.remove('show'), 2600); }
+
+async function copiar() {
+  const el = document.getElementById('prompt');
+  const r = document.createRange(); r.selectNodeContents(el);
+  const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+  try { await navigator.clipboard.writeText(el.textContent); return aviso('Copiado. Pegalo en el chat de tu agente.'); } catch {}
+  try { if (document.execCommand('copy')) return aviso('Copiado. Pegalo en el chat de tu agente.'); } catch {}
+  aviso('Texto seleccionado: copialo con Ctrl+C (Cmd+C en Mac).');
+}
+
+const ir = n => { i = Math.max(0, Math.min(n, pantallas.length - 1)); render(true); };
+document.addEventListener('click', e => {
+  const d = e.target.closest('.dot'); if (d) return ir(dots.indexOf(d));
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.go) return ir(i + Number(b.dataset.go));
+  if (b.classList.contains('cta')) return pantallas[i].prompt ? copiar() : ir(i + 1);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') ir(i + 1);
+  if (e.key === 'ArrowLeft') ir(i - 1);
+});
+render(false);
+</script>
+</body>
+</html>

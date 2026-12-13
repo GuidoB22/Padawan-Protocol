@@ -1,2 +1,4 @@
 .DS_Store
 Thumbs.db
+# Estado local del onboarding visual (lo escribe el agente, ver onboarding/LEEME.md)
+onboarding/estado.js
