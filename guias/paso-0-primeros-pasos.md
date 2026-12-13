@@ -98,7 +98,7 @@ La primera vez que escribas `claude`, te va a pedir iniciar sesión en el navega
 
 Todos los agentes tienen alguna forma de abrir una carpeta: un menú (por ejemplo, en Cursor, **File → Open Folder**), un botón para elegir carpeta, o ir a la carpeta desde la terminal y arrancar el agente ahí. Buscá la de tu herramienta y elegí la carpeta del Paso 2.
 
-**Con Claude Code, app de escritorio:** en la pestaña **Code**, elegí **Local**, tocá **Select folder** y elegí la carpeta del Paso 2.
+**Con Claude Code, app de escritorio:** en la pestaña **Code**, tocá el **+** al lado del cuadro de texto, elegí **Agregar carpeta** y, en la ventana "Agregar carpetas a esta sesión", elegí la carpeta del Paso 2 y tocá **Seleccionar carpeta**. Si tu app está en inglés, los nombres cambian.
 
 **Con Claude Code, terminal:** andá a la carpeta del Paso 2 y escribí `claude` ahí. Si no sabés cómo "ir" a una carpeta, mirá la [guía de terminal](https://code.claude.com/docs/en/terminal-guide).
 
