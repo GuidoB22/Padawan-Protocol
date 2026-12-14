@@ -14,7 +14,7 @@ Objetivo: que un agente NUEVO, abierto en la misma carpeta, retome sin esta conv
 
 ## 1. Encontrar el proyecto
 
-Subi desde la carpeta actual hasta la primera que tenga `estado.md`. Si no hay ninguna (por ejemplo, estas en `Proyectos/`), lista las subcarpetas que tienen `estado.md`, sin leerlas, y pregunta cual es (una sola pregunta). Con su respuesta, guarda en esa carpeta (no cierres antes: se perderia lo de hoy) y al final recordale que la proxima vez abra el agente ahi.
+Subi desde la carpeta actual hasta la primera que tenga `estado.md`. Si no hay ninguna (por ejemplo, estas en la carpeta raiz), lista las subcarpetas que tienen `estado.md`, sin leerlas, y pregunta cual es (una sola pregunta). Con su respuesta, guarda en esa carpeta (no cierres antes: se perderia lo de hoy) y al final recordale que la proxima vez abra el agente ahi.
 
 ## 2. Guardar
 
