@@ -2,6 +2,9 @@
 
 **Para quién:** para quien nunca instaló un agente ni usó una terminal. Tiempo estimado: 20 a 30 minutos.
 
+> [!TIP]
+> **¿Preferís ir de a poco?** La misma guía, en [5 pasos cortos en una página](https://guidob22.github.io/Padawan-Protocol/inicio/) que recuerda dónde quedaste (🧪 en prueba).
+
 > [!NOTE]
 > **Esta guía sirve con cualquier agente de código.** Con **Claude Code** te damos el camino más detallado, porque es el que probamos y donde tenemos más control (por ejemplo, el comando `/onboarding` del README). Con otros agentes los pasos son los mismos, pero la instalación y los botones los seguís desde su página oficial, y acá **no podemos garantizar cada pantalla**.
 
@@ -37,7 +40,7 @@ Los planes y las condiciones cambian seguido: **no pagues nada que no entiendas*
 1. Abrí esta página en el navegador: [github.com/GuidoB22/Padawan-Protocol](https://github.com/GuidoB22/Padawan-Protocol).
 2. Tocá el botón verde **Code** y después **Download ZIP**.
 3. Buscá el archivo `.zip` en tu carpeta de Descargas y **extraelo** (clic derecho → *Extraer todo*). No lo abras desde adentro del zip.
-4. Movela a un lugar fácil de recordar, por ejemplo `Documentos\padawan-protocol`.
+4. Adentro vas a encontrar la carpeta `Padawan-Protocol-master`: la que tiene el archivo `README.md`. Movela a un lugar fácil de recordar, por ejemplo `Documentos`. Si querés, renombrala a `padawan-protocol`.
 
 > [!WARNING]
 > **Siempre vas a trabajar en esta misma carpeta.** Si la próxima vez abrís tu agente en otra, es como si nada de lo que hicimos existiera. Anotá dónde la dejaste. Más detalles en [FASES.md](../FASES.md).
@@ -95,7 +98,7 @@ La primera vez que escribas `claude`, te va a pedir iniciar sesión en el navega
 
 Todos los agentes tienen alguna forma de abrir una carpeta: un menú (por ejemplo, en Cursor, **File → Open Folder**), un botón para elegir carpeta, o ir a la carpeta desde la terminal y arrancar el agente ahí. Buscá la de tu herramienta y elegí la carpeta del Paso 2.
 
-**Con Claude Code, app de escritorio:** en la pestaña **Code**, elegí **Local**, tocá **Select folder** y elegí la carpeta del Paso 2.
+**Con Claude Code, app de escritorio:** en la pestaña **Code**, tocá el **+** al lado del cuadro de texto, elegí **Agregar carpeta** y, en la ventana "Agregar carpetas a esta sesión", elegí la carpeta del Paso 2 y tocá **Seleccionar carpeta**. Si tu app está en inglés, los nombres cambian.
 
 **Con Claude Code, terminal:** andá a la carpeta del Paso 2 y escribí `claude` ahí. Si no sabés cómo "ir" a una carpeta, mirá la [guía de terminal](https://code.claude.com/docs/en/terminal-guide).
 
@@ -112,6 +115,8 @@ Escribí esto en el agente, tal cual:
 > Leé el archivo INSTRUCCIONES-AGENTE.md de esta carpeta y seguí
 > exactamente lo que dice, empezando por el Nivel 00.
 > ```
+
+**¿Usás Claude Code?** Podés escribir `/onboarding` en vez del texto de arriba: es el mismo flujo, empaquetado como skill.
 
 Desde acá el agente te guía. Primero te muestra **una sola lista con los permisos** que va a necesitar y te pide un "ok". Si aparece la ventana de *¿confiás en esta carpeta?*, para esta carpeta está bien aceptarla. Lo que usa internet o instala programas te lo sigue preguntando aparte, y está bien: leelo antes de aprobar. En el [README](../README.md) está la sección "Qué esperar al principio".
 

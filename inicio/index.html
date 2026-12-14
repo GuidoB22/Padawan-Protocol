@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Padawan Protocol — Empezá acá</title>
+<meta name="description" content="De cero a tu primer mensaje con un agente de IA, en 5 pasos cortos.">
+<!--
+  Paso 0 en pasos cortos (🧪 en prueba). Se publica con GitHub Pages: se abre sin descargar nada.
+  Fuente de verdad: guias/paso-0-primeros-pasos.md. Si cambia la guía, cambiá también esta página.
+  Recuerda el paso en el navegador (localStorage); no manda nada a ningún lado.
+-->
+<style>
+  :root { --bg:#fbfbfd; --surface:#fff; --text:#1d1d1f; --muted:#6e6e73; --line:#e5e5ea; --accent:#0071e3; --on-accent:#fff; --ok:#17733f; --r:18px; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#000; --surface:#1c1c1e; --text:#f5f5f7; --muted:#a1a1a6; --line:#2c2c2e; --accent:#2997ff; --on-accent:#000; --ok:#30d158; } }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--bg); color: var(--text); font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+  header, main { width: 100%; max-width: 720px; padding-left: 24px; padding-right: 24px; }
+  header { padding-top: 22px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .brand { font-weight: 600; font-size: 15px; }
+  .dots { display: flex; }
+  .dot { width: 26px; height: 26px; border: 0; padding: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+  .dot::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--muted); }
+  .dot.done::before { background: var(--muted); }
+  .dot.on::before { background: var(--accent); border-color: var(--accent); transform: scale(1.25); }
+  main { flex: 1; padding-top: 44px; padding-bottom: 44px; display: flex; align-items: center; }
+  .screen { width: 100%; animation: in .45s ease both; }
+  @keyframes in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .eyebrow { color: var(--muted); font-size: 15px; font-weight: 500; margin: 0 0 10px; }
+  h1 { font-size: clamp(34px, 6vw, 52px); line-height: 1.08; letter-spacing: -.025em; margin: 0 0 18px; }
+  .lead { font-size: 21px; color: var(--muted); max-width: 36ch; margin: 0 0 30px; }
+  ol.steps { margin: 0 0 28px; padding-left: 22px; }
+  ol.steps li { margin-bottom: 10px; }
+  .note { color: var(--muted); font-size: 15px; margin: 0 0 28px; }
+  .choice { display: grid; gap: 12px; margin-bottom: 28px; }
+  .choice button { text-align: left; font: inherit; background: var(--surface); color: var(--text); border: 1.5px solid var(--line); border-radius: var(--r); padding: 16px 20px; cursor: pointer; }
+  .choice button[aria-pressed="true"] { border-color: var(--accent); }
+  .choice b { display: block; }
+  .choice span { color: var(--muted); font-size: 15px; }
+  .prompt { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 20px 22px; margin: 0 0 22px; font: 15px/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace; white-space: pre-wrap; }
+  a { color: var(--accent); }
+  .actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .cta { font: inherit; font-weight: 500; border: 0; cursor: pointer; border-radius: 980px; padding: 14px 28px; background: var(--accent); color: var(--on-accent); text-decoration: none; display: inline-block; }
+  .ghost { font: inherit; border: 0; cursor: pointer; background: none; color: var(--accent); padding: 14px 8px; }
+  .cta:active { transform: scale(.97); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .toast { position: fixed; bottom: 28px; left: 50%; transform: translate(-50%, 20px); opacity: 0; background: var(--text); color: var(--bg); padding: 10px 20px; border-radius: 980px; font-size: 15px; transition: all .3s; pointer-events: none; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  footer { font-size: 14px; color: var(--muted); margin: 0 24px 28px; padding: 14px 20px; max-width: 672px; text-align: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+  footer a { font-weight: 500; }
+  .mock { margin: 28px 0 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); box-shadow: 0 8px 24px rgba(0,0,0,.06); }
+  .mock .bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+  .mock .bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+  .mock .bar span { margin-left: 8px; }
+  .mock .body { padding: 16px; font-size: 14px; display: grid; gap: 10px; }
+  .mock figcaption { font-size: 12px; color: var(--muted); padding: 0 16px 12px; }
+  .tabs { display: flex; justify-content: center; gap: 6px; }
+  .tabs span { min-width: 54px; height: 26px; border-radius: 8px; background: var(--line); display: grid; place-items: center; font-size: 13px; }
+  .tabs .on { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+  .pill { display: inline-block; padding: 4px 12px; border-radius: 980px; border: 1px solid var(--line); font-size: 13px; }
+  .pill.on { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  .hint { color: var(--accent); font-size: 13px; margin: 0; }
+  .msg { max-width: 85%; padding: 9px 13px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); }
+  .msg.yo { justify-self: end; background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  .msg ul { margin: 6px 0; padding-left: 18px; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Padawan Protocol</div>
+  <nav class="dots" aria-label="Pasos"></nav>
+</header>
+<main><section class="screen" id="screen" tabindex="-1"></section></main>
+<footer>🧪 En prueba · ¿Te tenés que ir? Cerrá tranquilo: esta página recuerda en qué paso estás.<br><a target="_blank" rel="noopener" href="https://github.com/GuidoB22/Padawan-Protocol/blob/master/guias/paso-0-primeros-pasos.md">Guía completa en texto ↗</a></footer>
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script>
+const GUIA = 'https://github.com/GuidoB22/Padawan-Protocol/blob/master/guias/paso-0-primeros-pasos.md';
+const ZIP = 'https://github.com/GuidoB22/Padawan-Protocol/archive/refs/heads/master.zip';
+const CLAVE = 'padawan-paso0';
+let guardado = {};
+try { guardado = JSON.parse(localStorage.getItem(CLAVE)) || {}; } catch {}
+const agente = () => guardado.agente || '';
+const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(guardado)); } catch {} };
+
+const ventana = (titulo, cuerpo) => `<figure class="mock" role="img" aria-label="Ilustración: ${titulo}"><div class="bar"><i></i><i></i><i></i><span>${titulo}</span></div><div class="body">${cuerpo}</div><figcaption>Ilustración: tu pantalla puede verse un poco distinta.</figcaption></figure>`;
+const MOCKS = {
+  code: ventana('Claude', `<div class="tabs"><span></span><span></span><span class="on">Code</span></div><p class="hint">Arriba, en el centro: tocá la pestaña Code. Si solo ves un chat, sin pestaña Code, es el chat común: ahí no se puede abrir una carpeta y no sirve para esta guía.</p>`),
+  carpeta: ventana('Claude · Code', `<div class="msg" style="max-width:100%"><b>＋</b> Agregar archivos o fotos<br><b style="color:var(--accent)">📁 Agregar carpeta</b><br>/ Comandos de barra</div><div class="msg" style="max-width:100%"><b>Agregar carpetas a esta sesión</b><br>📁 Documentos › Padawan-Protocol-master<div style="text-align:right;margin-top:8px"><span class="pill on">Seleccionar carpeta</span></div></div><div style="text-align:right"><span class="pill">Modo de permisos: Manual</span> <span class="pill on">↑</span></div><p class="hint">1) Tocá el + del cuadro de texto. 2) Agregar carpeta. 3) Elegí la carpeta del paso 2 y tocá Seleccionar carpeta. Si tu app está en inglés, los nombres cambian.</p>`),
+  chat: ventana('Claude · Code · Padawan-Protocol-master', `<div class="msg yo">/onboarding</div><div class="msg">Antes de empezar, estos son los permisos que voy a usar:<ul><li>✓ Escribir tus notas en esta carpeta</li><li>✓ Mirar cómo está todo (solo leer)</li><li>◷ Lo que usa internet o instala algo, te lo pido aparte</li></ul>¿Me das el ok?</div><div class="msg yo">ok</div><div class="msg">¡Listo! Nivel 00: te hago 3 preguntas sobre vos, de a una…</div><p class="hint">Puede aparecer "¿Confiás en esta carpeta?": para esta carpeta, aceptá. En el Nivel 03 te va a ofrecer instalar Obsidian: te muestra el comando y espera tu sí.</p>`),
+};
+
+const PANTALLAS = [
+  () => ({ eyebrow: 'Empezá acá', h1: 'De cero a tu primer mensaje.', lead: 'En 5 pasos cortos vas a tener un agente de IA instalado, con esta guía abierta. Podés hacerlo de a poco: esta página recuerda dónde quedaste.', cta: 'Empezar' }),
+  () => ({ eyebrow: 'Paso 1 de 5 · ~3 min', h1: 'Elegí tu agente.', lead: 'Necesitás un agente de código: uno que abra una carpeta, lea y escriba archivos, y te pida permiso antes de actuar. Un chat común no sirve.',
+    html: `<div class="choice" role="group" aria-label="Agente">
+      <button data-agente="claude" aria-pressed="${agente() === 'claude'}"><b>Claude Code</b><span>Es el que probamos. Requiere un plan de pago de Claude (Pro, Max, Team o Enterprise) o una cuenta de Console.</span></button>
+      <button data-agente="otro" aria-pressed="${agente() === 'otro'}"><b>Otro agente</b><span>Codex CLI, Cursor, Windsurf u otro. Los pasos son los mismos; la instalación sale de su página oficial.</span></button>
+    </div>${agente() ? '' : '<p class="note" id="falta">Elegí una opción para seguir.</p>'}<p class="note">Los planes cambian seguido: no pagues nada que no entiendas. Detalle y links oficiales en el <a target="_blank" rel="noopener" href="${GUIA}">Paso 1 de la guía</a>.</p>`, cta: 'Siguiente', necesitaAgente: true }),
+  () => ({ eyebrow: 'Paso 2 de 5 · ~3 min', h1: 'Bajá la carpeta de la guía.', lead: 'Es la carpeta donde vas a trabajar siempre con tu agente.',
+    html: `<ol class="steps"><li><a target="_blank" rel="noopener" href="${ZIP}">Descargá el ZIP</a>.</li><li>En tu carpeta de Descargas, extraelo (clic derecho → <i>Extraer todo</i>). No lo abras desde adentro del zip.</li><li>Adentro vas a encontrar la carpeta <code>Padawan-Protocol-master</code>: la que tiene el archivo <code>README.md</code>. Movela a un lugar fácil de recordar, por ejemplo <code>Documentos</code>. Si querés, renombrala a <code>padawan-protocol</code>.</li></ol><p class="note">⚠️ Siempre vas a trabajar en esta misma carpeta. Anotá dónde la dejaste.</p>`, cta: 'Ya la tengo' }),
+  () => agente() === 'claude'
+    ? { eyebrow: 'Paso 3 de 5 · ~5-10 min', h1: 'Instalá Claude.', mock: 'code', lead: 'El camino más simple es la app de escritorio: ya trae el agente, sin terminal.',
+        html: `<ol class="steps"><li><a target="_blank" rel="noopener" href="https://claude.com/download">Descargá Claude</a> para Windows o Mac e instalalo.</li><li>Abrí Claude e iniciá sesión con tu cuenta.</li><li>Arriba, en el centro, tocá la pestaña <b>Code</b>. Si te pide actualizar de plan, volvé al paso 1.</li></ol><p class="note">¿Preferís la terminal, o usás Linux? Seguí el "Camino B" del <a target="_blank" rel="noopener" href="${GUIA}">Paso 3 de la guía</a>: te muestra cómo mirar el instalador antes de correrlo.</p>`, cta: 'Ya lo tengo' }
+    : { eyebrow: 'Paso 3 de 5 · ~5-10 min', h1: 'Instalá tu agente.', lead: 'Seguí la instalación de su página oficial y volvé acá cuando lo tengas abierto y con la sesión iniciada.',
+        html: `<p class="note">Los links oficiales están en el <a target="_blank" rel="noopener" href="${GUIA}">Paso 1 de la guía</a>. No damos comandos de otros agentes porque cambian seguido.</p>`, cta: 'Ya lo tengo' },
+  () => ({ eyebrow: 'Paso 4 de 5 · ~2 min', h1: 'Abrí la carpeta con tu agente.', mock: agente() === 'claude' ? 'carpeta' : '', lead: agente() === 'claude' ? 'En la app, pestaña Code: tocá el + al lado del cuadro de texto, elegí Agregar carpeta y seleccioná la carpeta del paso 2. En la terminal: andá a esa carpeta y escribí claude.' : 'Buscá en tu agente cómo abrir una carpeta (por ejemplo, File → Open Folder) y elegí la del paso 2.',
+    html: `<p class="note">Un consejo para el principio: elegí que te pida confirmación antes de editar archivos o correr comandos${agente() === 'claude' ? ' (en la app, el modo de permisos <b>Manual</b>, al lado del botón de enviar)' : ''}. Si te pregunta si confiás en esta carpeta, para esta carpeta está bien aceptar.</p>`, cta: 'Listo' }),
+  () => ({ eyebrow: 'Paso 5 de 5 · ~2 min', h1: 'Tu primer mensaje.', mock: agente() === 'claude' ? 'chat' : '', lead: 'Copialo, pegalo en tu agente y mandalo. Desde acá te guía él, de a pasos de 2 a 5 minutos.',
+    prompt: agente() === 'claude' ? '/onboarding' : 'Leé el archivo INSTRUCCIONES-AGENTE.md de esta carpeta y seguí\nexactamente lo que dice, empezando por el Nivel 00.',
+    html: `${agente() === 'claude' ? '<p class="note">¿Tu agente no reconoce <code>/onboarding</code>? Revisá que abriste la carpeta del paso 2, o pegale este otro mensaje: <i>Leé el archivo INSTRUCCIONES-AGENTE.md de esta carpeta y seguí exactamente lo que dice, empezando por el Nivel 00.</i></p>' : ''}<p class="note">Primero te muestra una sola lista con los permisos que va a necesitar y te pide un "ok". Lo que usa internet o instala programas te lo pregunta aparte: leelo antes de aprobar.</p>`, cta: 'Copiar mensaje' }),
+  () => ({ eyebrow: 'Listo', h1: '¡Arrancaste!', lead: agente() === 'claude' ? 'Tu agente ya te está guiando. Si un día lo dejás por la mitad, abrilo en la misma carpeta y escribí /onboarding (o "seguir onboarding").' : 'Tu agente ya te está guiando. Si un día lo dejás por la mitad, abrilo en la misma carpeta y pegale de nuevo el mensaje del paso 5.', html: `<p class="note">¿Algo no salió como acá? Confiá en tu pantalla y contanos en <a target="_blank" rel="noopener" href="https://github.com/GuidoB22/Padawan-Protocol/blob/master/COMO-PEDIR-AYUDA.md">cómo pedir ayuda</a>.</p>` }),
+];
+
+const screen = document.getElementById('screen');
+const nav = document.querySelector('.dots');
+const toast = document.querySelector('.toast');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let i = Number.isInteger(guardado.paso) ? Math.min(Math.max(guardado.paso, 0), PANTALLAS.length - 1) : 0;
+
+nav.innerHTML = PANTALLAS.map((_, n) => `<button class="dot" aria-label="Pantalla ${n + 1}"></button>`).join('');
+const dots = [...nav.children];
+
+function render(foco) {
+  const p = PANTALLAS[i]();
+  let html = `<p class="eyebrow">${esc(p.eyebrow)}</p><h1>${esc(p.h1)}</h1><p class="lead">${esc(p.lead)}</p>${p.prompt ? `<div class="prompt" id="prompt">${esc(p.prompt)}</div>` : ''}${p.html || ''}`;
+  html += '<div class="actions">';
+  if (p.cta) html += `<button class="cta"${p.necesitaAgente && !agente() ? ' disabled aria-disabled="true" style="opacity:.4"' : ''}>${p.cta}</button>`;
+  if (p.prompt) html += `<button class="ghost" data-go="1">Siguiente</button>`;
+  if (i > 0) html += `<button class="ghost" data-go="-1">Atrás</button>`;
+  screen.innerHTML = html + '</div>' + (p.mock ? MOCKS[p.mock] : '');
+  screen.style.animation = 'none'; void screen.offsetWidth; screen.style.animation = '';
+  dots.forEach((d, n) => { d.classList.toggle('on', n === i); d.classList.toggle('done', n < i); d.setAttribute('aria-current', n === i ? 'step' : 'false'); });
+  guardado.paso = i; guardar();
+  if (foco) (screen.querySelector('.cta:not([disabled])') || screen).focus({ preventScroll: true });
+}
+
+function aviso(msg) { toast.textContent = msg; toast.classList.add('show'); clearTimeout(aviso.t); aviso.t = setTimeout(() => toast.classList.remove('show'), 2600); }
+
+async function copiar() {
+  const el = document.getElementById('prompt');
+  const r = document.createRange(); r.selectNodeContents(el);
+  const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+  try { await navigator.clipboard.writeText(el.textContent); return aviso('Copiado. Pegalo en tu agente.'); } catch {}
+  try { if (document.execCommand('copy')) return aviso('Copiado. Pegalo en tu agente.'); } catch {}
+  aviso('Texto seleccionado: copialo con Ctrl+C (Cmd+C en Mac).');
+}
+
+const ir = n => { i = Math.max(0, Math.min(n, PANTALLAS.length - 1)); render(true); };
+document.addEventListener('click', e => {
+  const d = e.target.closest('.dot'); if (d) return ir(dots.indexOf(d));
+  const a = e.target.closest('[data-agente]'); if (a) { guardado.agente = a.dataset.agente; render(false); return screen.querySelector('.cta').focus({ preventScroll: true }); }
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  if (b.dataset.go) return ir(i + Number(b.dataset.go));
+  if (b.classList.contains('cta')) return PANTALLAS[i]().prompt ? copiar() : ir(i + 1);
+});
+document.addEventListener('keydown', e => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'ArrowRight' && !(PANTALLAS[i]().necesitaAgente && !agente())) ir(i + 1);
+  if (e.key === 'ArrowLeft') ir(i - 1);
+});
+render(false);
+</script>
+</body>
+</html>
