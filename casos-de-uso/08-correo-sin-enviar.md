@@ -3,7 +3,7 @@
 **Requiere: el [caso 04](04-conectar-con-el-trabajo.md)** (tu correo conectado) **y el [caso 07](07-proyectos-ordenados.md)** (una carpeta de proyecto). Tiempo estimado: 20 minutos.
 
 > [!WARNING]
-> **Este caso está en prueba.** Está armado con el conector de Gmail en la app de Claude Code, pero todavía nadie nuevo lo siguió de punta a punta. Con otros agentes o conectores, los nombres cambian. Si algo no coincide con lo que ves en pantalla, confiá en la pantalla y avisanos en [COMO-PEDIR-AYUDA.md](../COMO-PEDIR-AYUDA.md).
+> **Este caso está en prueba.** Se probó el bloqueo con el conector de Gmail en la app de Claude Code (las 9 herramientas bloqueadas desaparecen), pero todavía nadie nuevo siguió el caso de punta a punta. Con otros agentes o conectores, los nombres cambian. Si algo no coincide con lo que ves en pantalla, confiá en la pantalla y avisanos en [COMO-PEDIR-AYUDA.md](../COMO-PEDIR-AYUDA.md).
 
 ## El problema
 
@@ -77,6 +77,8 @@ No pruebes el bloqueo pidiéndole que envíe un mail: si el bloqueo estuviera ma
 1. Cerrá la conversación y abrí una nueva **con la carpeta del proyecto**, para que lea el archivo nuevo.
 2. Pedile: *"listá tus herramientas de Gmail"*.
 3. **Si el bloqueo anda**, las de enviar, responder, reenviar, borrar y spam **no aparecen**. Si alguna aparece, revisá con tu agente que el nombre del archivo coincida exacto.
+
+Ojo: tu agente puede decirte que "el conector no trae herramientas para enviar". No es que no existan: no las ve **porque están bloqueadas**. Con Gmail, el conector trae 31 herramientas y con el bloqueo ve 22.
 
 ## Acción 3 — Usalo
 
