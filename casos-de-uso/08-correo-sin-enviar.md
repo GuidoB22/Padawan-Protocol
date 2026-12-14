@@ -18,7 +18,8 @@ Querés que tu agente te ayude con el correo: que busque, resuma, ordene en carp
 | Ponerles etiquetas o moverlos a carpetas (`Para-revisar/`, `Filtrado-IA/`) | Crear reglas de reenvío o respuestas automáticas |
 | Crear borradores, y corregir **solo los que creó él** | Tocar su propio bloqueo |
 
-**¿Y si alguna vez querés que envíe?** Lo decidís vos, el dueño, y lo habilitás **editando a mano** el archivo del bloqueo. El agente no puede tocarlo: es a propósito.
+> [!WARNING]
+> **¿Y si alguna vez querés que envíe?** Solo con **tu sí explícito, en cada envío**. Lo habilitás vos, editando a mano el archivo del bloqueo (el agente no puede tocarlo): pasá esa herramienta de `"deny"` a `"ask"`. Así, cada vez que quiera enviar, frena y te muestra a quién y qué antes de que digas que sí. Nunca la pongas en `"allow"`, y no uses un modo que apruebe todo solo.
 
 ## Antes de empezar: ¿Gmail o Outlook?
 
